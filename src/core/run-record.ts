@@ -57,10 +57,10 @@ const summarySchema = z
     z.number(),
   )
   .refine((summary) => Object.keys(summary).length <= RUN_SUMMARY_MAX_KEYS, {
-    message: `Expected at most ${String(RUN_SUMMARY_MAX_KEYS)} keys`,
+    error: `Expected at most ${String(RUN_SUMMARY_MAX_KEYS)} keys`,
   })
   .refine((summary) => JSON.stringify(summary).length <= RUN_SUMMARY_MAX_BYTES, {
-    message: `Expected at most ${String(RUN_SUMMARY_MAX_BYTES)} bytes of JSON`,
+    error: `Expected at most ${String(RUN_SUMMARY_MAX_BYTES)} bytes of JSON`,
   });
 
 const runRecordSchema = z
