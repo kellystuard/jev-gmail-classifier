@@ -106,7 +106,7 @@ const countsSchema = z.strictObject({
  * `Object.fromEntries`, which defines own properties.
  */
 const countMapSchema = z.custom<Readonly<Record<string, number>>>(isCountMap, {
-  message: 'Expected an object of non-empty keys and counts that are safe integers >= 0',
+  error: 'Expected an object of non-empty keys and counts that are safe integers >= 0',
 });
 
 const manualJobSchema = z
@@ -132,7 +132,7 @@ const manualJobSchema = z
     otherMoves: countSchema,
   })
   .refine((job) => !(job.searchDone && job.cursor.pageToken !== undefined), {
-    message: 'Expected no pageToken when searchDone is true',
+    error: 'Expected no pageToken when searchDone is true',
   })
   .transform((fields): ManualJob => buildJob(fields));
 
